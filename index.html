@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zihad | Industrial and Production Engineering</title>
+<meta name="description" content="Zihad, undergraduate student of Industrial and Production Engineering at MIST, Dhaka. Projects, coursework and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F4FFF'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF1F4;
+    --ink: #0E1726;
+    --muted: #55627A;
+    --line: #C3CBD8;
+    --accent: #1F4FFF;
+    --on-accent: #FFFFFF;
+    --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0B111C;
+      --ink: #E6EBF3;
+      --muted: #8C99AF;
+      --line: #27324A;
+      --accent: #7B97FF;
+      --on-accent: #0B111C;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 0; font-size: 0.95rem;
+  }
+  header.top .mark { font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+  header.top nav { display: flex; gap: 1.5rem; }
+  header.top nav a { text-decoration: none; color: var(--muted); }
+  header.top nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 3rem 0 4rem; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4.5rem, 21vw, 12.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+  .draw-rule {
+    height: 3px; background: var(--accent);
+    margin: 1.75rem 0 2rem;
+    transform-origin: left;
+    animation: draw 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: end; }
+  .lede { font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.4; margin: 0; max-width: 28em; }
+
+  /* Title block, as on an engineering drawing sheet */
+  .titleblock {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--ink);
+    font-size: 0.95rem;
+  }
+  .titleblock div { padding: 0.65rem 0.85rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .titleblock div:nth-child(2n) { border-right: 0; }
+  .titleblock div:nth-last-child(-n+2) { border-bottom: 0; }
+  .titleblock .wide { grid-column: 1 / -1; border-right: 0; }
+  .titleblock small { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+  .titleblock strong { font-weight: 500; }
+
+  /* Sections */
+  section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  .sec { display: grid; grid-template-columns: 12rem 1fr; gap: 2rem; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+  .sec p { margin: 0 0 1.1em; max-width: 38em; }
+  .sec p:last-child { margin-bottom: 0; }
+
+  /* Projects as a ruled list */
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .projects li { border-top: 1px solid var(--line); }
+  .projects li:first-child { border-top: 0; padding-top: 0; }
+  .projects a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem;
+    padding: 1.25rem 0; text-decoration: none;
+  }
+  .projects li:first-child a { padding-top: 0; }
+  .projects h3 { font-family: var(--display); font-weight: 500; font-size: 1.25rem; margin: 0; line-height: 1.3; }
+  .projects p { grid-column: 1; margin: 0; color: var(--muted); max-width: 36em; }
+  .projects .tag { grid-column: 2; grid-row: 1; color: var(--muted); font-size: 0.9rem; align-self: center; }
+  .projects a:hover h3, .projects a:hover .tag { color: var(--accent); }
+
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding: 0.5rem 0; border-top: 1px solid var(--line); }
+  .plain li:first-child { border-top: 0; padding-top: 0; }
+  .plain span { color: var(--muted); }
+
+  .btn {
+    display: inline-block; padding: 0.8rem 1.4rem; margin-top: 1.5rem;
+    background: var(--accent); color: var(--on-accent);
+    font-weight: 500; text-decoration: none; border-radius: 4px;
+  }
+  .btn:hover { color: var(--on-accent); filter: brightness(1.1); }
+
+  footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 760px) {
+    .hero-grid, .sec { grid-template-columns: 1fr; gap: 1.5rem; }
+    header.top nav { gap: 1rem; }
+    .projects a { grid-template-columns: 1fr; }
+    .projects .tag { grid-column: 1; grid-row: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .draw-rule { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">Zihad</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Zihad</h1>
+      <div class="draw-rule" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <p class="lede">Industrial and Production Engineering student at MIST. I like understanding how things are made, and finding a better way to make them.</p>
+
+        <div class="titleblock" role="group" aria-label="Summary">
+          <div><small>Name</small><strong>Zihad</strong></div>
+          <div><small>Status</small><strong>Undergraduate</strong></div>
+          <div class="wide"><small>Department</small><strong>Industrial and Production Engineering</strong></div>
+          <div class="wide"><small>Institution</small><strong>Military Institute of Science and Technology, Dhaka</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="sec">
+        <h2>About</h2>
+        <div>
+          <p>I am an undergraduate at the Military Institute of Science and Technology (MIST) in Dhaka, studying Industrial and Production Engineering.</p>
+          <p>My long-term goal is an MSc at MIT. Until then I am building a strong academic base and working on projects that show what I can do.</p>
+          <!-- EDIT: add 1-2 sentences about what you are most curious about (manufacturing, optimization, supply chains, etc.) -->
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec">
+        <h2>Projects</h2>
+        <ul class="projects">
+          <!-- EDIT: replace title, description, tag and href for each project. Copy a whole <li> to add more. -->
+          <li>
+            <a href="#">
+              <h3>Project title one</h3>
+              <span class="tag">Report</span>
+              <p>One sentence on the problem you worked on and what you produced.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <h3>Project title two</h3>
+              <span class="tag">Presentation</span>
+              <p>One sentence on the problem you worked on and what you produced.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <h3>Project title three</h3>
+              <span class="tag">Code</span>
+              <p>One sentence on the problem you worked on and what you produced.</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="studies">
+      <div class="sec">
+        <h2>Coursework and tools</h2>
+        <div>
+          <ul class="plain">
+            <li>Probability and Statistics <span>with SPSS in the sessional</span></li>
+            <li>Numerical Analysis</li>
+            <li>Mechanics of Solids</li>
+            <li>Thermodynamics and Heat Transfer</li>
+            <li>Engineering Ethics and Moral Philosophy</li>
+            <li>LaTeX for technical documents</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec">
+        <h2>Contact</h2>
+        <div>
+          <ul class="plain">
+            <!-- EDIT: put your real email, LinkedIn and GitHub links -->
+            <li><span>Email</span> <a href="mailto:you@example.com">you@example.com</a></li>
+            <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/your-username">linkedin.com/in/your-username</a></li>
+            <li><span>GitHub</span> <a href="https://github.com/your-username">github.com/your-username</a></li>
+          </ul>
+          <!-- EDIT: upload your CV as cv.pdf next to index.html -->
+          <a class="btn" href="cv.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Zihad</div>
+  </footer>
+</div>
+
+</body>
+</html>
